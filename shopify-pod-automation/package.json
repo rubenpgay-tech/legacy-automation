@@ -1,0 +1,29 @@
+{
+  "name": "shopify-pod-automation",
+  "version": "1.0.0",
+  "description": "Production-grade POD product automation for Shopify with Airtable queue and Google Drive assets",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": [
+    "shopify",
+    "airtable",
+    "google-drive",
+    "automation",
+    "pod",
+    "print-on-demand"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "airtable": "^0.12.2",
+    "googleapis": "^144.0.0",
+    "p-limit": "^6.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

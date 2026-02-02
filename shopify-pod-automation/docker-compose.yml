@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  pod-automation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shopify-pod-automation
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - LOG_FILE=/app/logs/automation.log
+    volumes:
+      # Mount logs directory for persistence
+      - ./logs:/app/logs
+      # Mount service account file if using file path instead of JSON string
+      # - ./credentials/service-account.json:/app/credentials/service-account.json:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "console.log('healthy')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Optional: Simple log viewer
+  # Uncomment to enable web-based log viewing
+  # log-viewer:
+  #   image: amir20/dozzle:latest
+  #   container_name: log-viewer
+  #   restart: unless-stopped
+  #   ports:
+  #     - "8080:8080"
+  #   volumes:
+  #     - /var/run/docker.sock:/var/run/docker.sock:ro
